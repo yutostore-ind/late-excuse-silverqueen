@@ -9,6 +9,8 @@ function validate(entry: string): void {
   if (entry.length > MAX_ENTRY_CHARS)
     throw new Error(`entry is ${entry.length} chars, limit is ${MAX_ENTRY_CHARS}`);
   if (entry.includes("\n")) throw new Error("entry must be a single line");
+  if (entry !== entry.trim()) throw new Error("entry must not have outer whitespace");
+  if (/ {2,}/.test(entry)) throw new Error("entry must not contain double spaces");
 }
 
 validate(ENTRY);
